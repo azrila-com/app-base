@@ -18,7 +18,7 @@ open class KeyPanel: NSPanel {
         backgroundColor = .clear
         hasShadow = true
 
-        contentView = NSGlassEffectView.surface(radius: Style.radius, content: content)
+        contentView = NSView.surface(radius: Style.radius, content: content)
 
         NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             guard let self, event.window === self else { return event }

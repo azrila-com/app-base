@@ -10,7 +10,7 @@ public enum Toast {
 
         let panel = NSPanel.overlay(level: .statusBar)
         panel.hasShadow = true
-        panel.contentView = NSGlassEffectView.surface(radius: 19, content: content)
+        panel.contentView = NSView.surface(radius: 19, content: content)
 
         return panel
     }()

@@ -73,8 +73,14 @@ public extension NSPanel {
     }
 }
 
-extension NSGlassEffectView {
-    static func surface(radius: CGFloat, content: NSView) -> NSGlassEffectView {
+extension NSView {
+    static func surface(radius: CGFloat, content: NSView) -> NSView {
+        let blur = NSVisualEffectView()
+        blur.material = .hudWindow
+        blur.blendingMode = .behindWindow
+        blur.state = .active
+        blur.maskImage = .mask(radius: radius)
+
         let glass = NSGlassEffectView()
         glass.style = .clear
         glass.cornerRadius = radius
@@ -84,7 +90,27 @@ extension NSGlassEffectView {
             appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(white: 0.12, alpha: 0.8) : NSColor(white: 1, alpha: 0.8)
         }
 
-        return glass
+        let surface = NSView()
+        surface.pin(blur)
+        surface.pin(glass)
+
+        return surface
+    }
+}
+
+private extension NSImage {
+    static func mask(radius: CGFloat) -> NSImage {
+        let side = radius * 2 + 1
+
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
+        image.resizingMode = .stretch
+
+        return image
     }
 }
 
