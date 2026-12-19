@@ -10,7 +10,7 @@ The apps look and behave the same because they use the same parts. Each app keep
 
 AppBase 2 requires a Mac with Apple silicon, macOS 26 or later and Xcode 27 or later.
 
-1. In Xcode, choose **File > Add Package Dependencies** and add this repository starting at version `2.0.0`.
+1. In Xcode, choose **File > Add Package Dependencies** and add this repository starting at version `2.0.1`.
 2. Add the `AppBase` library to the app target and set **Architectures** to `arm64` for Debug and Release.
 3. Write `import AppBase` in the files that use it.
 
