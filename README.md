@@ -2,7 +2,7 @@
 
 Shared parts for Mac apps: global shortcuts, a search panel, an actions menu, messages, a settings window and a welcome window.
 
-[Clipboard](https://github.com/devalirzayev/clipboard) and [Window Manager](https://github.com/devalirzayev/window-manager) use it.
+[Clipboard](https://github.com/devalirzayev/clipboard), [Window Manager](https://github.com/devalirzayev/window-manager) and [Screen Recorder](https://github.com/devalirzayev/screen-recorder) use it.
 
 The apps look and behave the same because they use the same parts. Each app keeps its own start code and its own core.
 
@@ -29,6 +29,11 @@ The app repository calls the workflow in this repository. The workflow builds th
 - Use the [Clipboard workflow](https://github.com/devalirzayev/clipboard/blob/master/.github/workflows/release.yml) as the example.
 - Give the Xcode scheme the name of the app without spaces.
 - Add the five secrets that the workflow lists to the app repository.
+
+The [Screen Recorder workflow](https://github.com/devalirzayev/screen-recorder/blob/master/.github/workflows/release.yml) uses two optional inputs.
+
+- Set `entitlements` to the path of the distribution entitlements file in the app repository. Leave it out for apps that need no entitlements.
+- Set `build-offset` once if you published builds before using Actions. The workflow adds it to the run number for both the build and the release tag. An offset of `1` gives the first run build `2` and tag `v1.0.2`. The default is `0`.
 
 ## License
 
