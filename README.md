@@ -8,10 +8,10 @@ The apps look and behave the same because they use the same parts. Each app keep
 
 ## Use it
 
-You need macOS 26 and Xcode 27.
+AppBase 2 requires a Mac with Apple silicon, macOS 26 or later and Xcode 27 or later.
 
-1. In Xcode, choose **File > Add Package Dependencies** and add this repository.
-2. Add the `AppBase` library to the app target.
+1. In Xcode, choose **File > Add Package Dependencies** and add this repository starting at version `2.0.0`.
+2. Add the `AppBase` library to the app target and set **Architectures** to `arm64` for Debug and Release.
 3. Write `import AppBase` in the files that use it.
 
 [AGENTS.md](AGENTS.md) lists the parts.
@@ -24,7 +24,7 @@ Apple describes this in [Editing a package dependency as a local package](https:
 
 ## Release an app
 
-The app repository calls the workflow in this repository. The workflow builds the app for Apple silicon and Intel, signs it, notarizes it and publishes a GitHub release.
+The app repository calls the workflow in this repository. The workflow checks that the build contains only `arm64` code, signs the app, submits it to Apple for notarization and publishes a GitHub release.
 
 - Use the [Clipboard workflow](https://github.com/devalirzayev/clipboard/blob/master/.github/workflows/release.yml) as the example.
 - Give the Xcode scheme the name of the app without spaces.

@@ -47,7 +47,9 @@ jobs:
 
           xcodebuild -quiet -scheme "${NAME// /}" -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \
-            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+            ARCHS=arm64 MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+          [[ "$(lipo -archs "$APP/Contents/MacOS/$NAME")" == "arm64" ]]
 
       - name: Sign
         env:
@@ -71,7 +73,7 @@ jobs:
             OPTIONS+=(--entitlements "$ENTITLEMENTS")
           fi
           codesign "${OPTIONS[@]}" "$APP"
-          codesign --verify --deep --strict --all-architectures "$APP"
+          codesign --verify --deep --strict "$APP"
 
       - name: Notarize
         env:
