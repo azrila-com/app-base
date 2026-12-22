@@ -24,16 +24,28 @@ Apple describes this in [Editing a package dependency as a local package](https:
 
 ## Release an app
 
-The app repository calls the workflow in this repository. The workflow checks that the build contains only `arm64` code, signs the app, submits it to Apple for notarization and publishes a GitHub release.
+The app repository calls the workflow in this repository. The workflow checks that the build contains only `arm64` code, signs the app with our own certificate and publishes a GitHub release. Apple does not notarize the releases.
 
 - Use the [Clipboard workflow](https://github.com/azrila-com/clipboard/blob/master/.github/workflows/release.yml) as the example.
 - Give the Xcode scheme the name of the app without spaces.
-- Add the five secrets that the workflow lists to the app repository.
+- Add the two secrets that the workflow lists to the app repository: the `Azrila` certificate as a Base64 `.p12` file, and its password.
+
+Use the same certificate for each release. macOS uses it to recognize a new version as the same app.
 
 The [Screen Recorder workflow](https://github.com/azrila-com/screen-recorder/blob/master/.github/workflows/release.yml) uses two optional inputs.
 
 - Set `entitlements` to the path of the distribution entitlements file in the app repository. Leave it out for apps that need no entitlements.
 - Set `build-offset` once if you published builds before using Actions. The workflow adds it to the run number for both the build and the release tag. An offset of `1` gives the first run build `2` and tag `v1.0.2`. The default is `0`.
+
+## Install an app
+
+`install.sh` downloads the latest release of an app, puts it in the Applications folder and opens it. The same command updates the app. Give it the name of the app:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/azrila-com/app-base/master/install.sh | bash -s "Window Manager"
+```
+
+The script gets the repository and the file from the name. `Window Manager` gives `azrila-com/window-manager` and `Window-Manager.zip`.
 
 ## License
 

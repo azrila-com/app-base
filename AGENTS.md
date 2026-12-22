@@ -34,4 +34,5 @@ Shared parts for the Mac apps. Each app keeps its own start code and its own cor
 | Welcome window | `WelcomeForm`, `NSWindow.welcome` | Settings |
 | Sizes and colors | `Style` | Style |
 | Labels, text fields, symbols, layout, lines, overlay panels | `NSTextField.label`, `NSTextField.input`, `NSImage.symbol`, `NSView.pin`, `NSView.addSubviews`, `Hairline`, `NSPanel.overlay` | Style |
-| Build, sign, notarize and publish a release | `release.yml` | .github/workflows |
+| Build, sign and publish a release | `release.yml` | .github/workflows |
+| Install an app from its latest release | `install.sh` | Repository root |
